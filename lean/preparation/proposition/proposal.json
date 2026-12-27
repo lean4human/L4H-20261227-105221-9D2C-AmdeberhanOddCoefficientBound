@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\prod_{k\\geq1}",
+      "id": "product",
+      "lean_fragment": "trinomialCoeff n n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1+x^k+x^{k+1}",
+      "id": "factor",
+      "lean_fragment": "trinomialCoeff k n +\n        (if k + 1 ≤ n then trinomialCoeff k (n - (k + 1)) else 0) +\n        (if k + 2 ≤ n then trinomialCoeff k (n - (k + 2)) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U(n)",
+      "id": "coefficient",
+      "lean_fragment": "amdeberhanU (n : Nat) : Nat := trinomialCoeff n n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0\\leq n\\leq N",
+      "id": "range",
+      "lean_fragment": "List.range (N + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$U(n)$ is odd",
+      "id": "odd",
+      "lean_fragment": "amdeberhanU n % 2 == 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\eta(N)\\geq\\frac12",
+      "id": "bound",
+      "lean_fragment": "N ≤ 2 * oddPrefixCount N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for large $N$",
+      "id": "eventual",
+      "lean_fragment": "∃ N₀ : Nat, 0 < N₀ ∧ ∀ N : Nat, N₀ ≤ N →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-396c1e3bfcb437a962381f6408eb0ff1c5828728",
+  "reading": {
+    "en": {
+      "contribution": "Counting from the constant term, there are 4,968 odd coefficients through degree 10,000 and 50,002 through degree 100,000. Does the count eventually stay at or above half the cutoff degree?",
+      "credit": "T. Amdeberhan asked this question. Paul D. Hanna recorded the coefficients in OEIS A160571. Robert Israel supplied the table. Carlo Beenakker pointed out the sequence in a comment, and Antoine Labelle reported fluctuations in a finite computation.",
+      "motivation": "Euler’s pentagonal number theorem leaves only a sparse set of odd coefficients in the product for partitions into distinct parts. How does adding a third term to each factor change that frequency?",
+      "statement": "Define $U(n)$ for $n\\ge0$ by the identity of formal power series\n$$\\sum_{n\\ge0}U(n)x^n=\\prod_{k\\ge1}(1+x^k+x^{k+1}).$$\n\nFor each positive integer $N$, put\n$$\\eta(N)=\\frac{\\#\\{n\\in\\mathbb Z:0\\le n\\le N,\\ U(n)\\equiv1\\pmod2\\}}{N}.$$\n\nIs there a positive integer $N_0$ such that $\\eta(N)\\ge\\tfrac12$ for every integer $N\\ge N_0$?",
+      "title": "An eventual lower bound for the number of odd coefficients in an infinite product of trinomials"
+    },
+    "zh": {
+      "contribution": "从常数项算起，截至一万次项共有 4968 个奇系数，截至十万次项共有 50002 个。次数足够大以后，奇系数的累计个数能否始终不少于截止次数的一半？",
+      "credit": "T. Amdeberhan 提出此问。Paul D. Hanna 在 OEIS A160571 中记录了这些系数，Robert Israel 提供了数表。Carlo Beenakker 在评论中指出这条数列，Antoine Labelle 报告了有限计算中观察到的波动。",
+      "motivation": "欧拉五边形数定理说明，互异分拆生成函数中奇系数出现得很稀疏。在每个因子中多加一项后，这个频率会怎样变化？",
+      "statement": "由下面的形式幂级数恒等式定义非负整数下标的系数 $U(n)$。\n$$\\sum_{n\\ge0}U(n)x^n=\\prod_{k\\ge1}(1+x^k+x^{k+1}).$$\n\n对每个正整数 $N$，令\n$$\\eta(N)=\\frac{\\#\\{n\\in\\mathbb Z:0\\le n\\le N,\\ U(n)\\equiv1\\pmod2\\}}{N}.$$\n\n是否存在正整数 $N_0$，使得每个整数 $N\\ge N_0$ 都满足 $\\eta(N)\\ge\\tfrac12$？",
+      "title": "三项式无穷乘积展开式中奇系数个数的最终下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-105221-9D2C-AmdeberhanOddCoefficientBound",
+  "review_scope": {
+    "boundary_cases": "The empty product has constant coefficient one. Both endpoints of the prefix are counted. Equality at half the cutoff is allowed. No finite upper cutoff is imposed.",
+    "correspondence": {
+      "conclusion": "Some positive threshold works for every cutoff at or above it. Twice the count of odd coefficients must be at least the cutoff.",
+      "correspondence": "At step k plus one, add the old coefficient and its two shifts by k plus one and k plus two. Each guard makes a negative degree contribute zero. Factors beyond degree n have constant term one and all other terms above n. The diagonal of the recurrence therefore gives the required coefficient. Filtering the list of indices zero through N by oddness gives the numerator. The cutoff is positive, so clearing the denominator gives exactly the doubled count inequality.",
+      "definitions": "Natural numbers index the factors and degrees. A cutoff is a positive integer. Prefix counts are natural numbers.",
+      "hypotheses": "Each coefficient is that of the indicated formal product. The count starts at degree zero and ends at the cutoff.",
+      "reviewer": "site-review-EnPMd-jq919oDNIJo4TW8HO6beOFsCxt44IW5VPPEls",
+      "scope": "The empty product has constant coefficient one. Both endpoints of the prefix are counted. Equality at half the cutoff is allowed. No finite upper cutoff is imposed.",
+      "source_statement": "Define $U(n)$ for $n\\ge0$ by the identity of formal power series\n$$\\sum_{n\\ge0}U(n)x^n=\\prod_{k\\ge1}(1+x^k+x^{k+1}).$$\n\nFor each positive integer $N$, put\n$$\\eta(N)=\\frac{\\#\\{n\\in\\mathbb Z:0\\le n\\le N,\\ U(n)\\equiv1\\pmod2\\}}{N}.$$\n\nIs there a positive integer $N_0$ such that $\\eta(N)\\ge\\tfrac12$ for every integer $N\\ge N_0$?"
+    },
+    "dependencies": "Natural number arithmetic, recursion on the number of factors and filtering a finite list.",
+    "domains": "Natural numbers index the factors and degrees. A cutoff is a positive integer. Prefix counts are natural numbers.",
+    "nonvacuity": "Every coefficient is defined by finite recursion. At cutoff one both the constant and linear coefficients are one. At cutoff seventeen eight coefficients are odd, so small cutoffs do not settle the eventual question.",
+    "preparer": "site-publication-396c1e3bfcb437a962381f6408eb0ff1c5828728",
+    "reviewer": "site-review-EnPMd-jq919oDNIJo4TW8HO6beOFsCxt44IW5VPPEls",
+    "source_sha256": "d8cd4139971f04c452aa713a719bae610294165dd6292111c83e913a38ed0d90",
+    "target_digest": "5129f27f16810c5b147663dbc55f09443c30d3ff0427db7248dd2e895ffc5b0f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "T. Amdeberhan"
+    ],
+    "locator": "MathOverflow question 390446, first revision, second paragraph and final question, eventual lower bound for the normalized count.",
+    "path": "README.md",
+    "prior_credit": "T. Amdeberhan asked this question. Paul D. Hanna recorded the coefficients in OEIS A160571. Robert Israel supplied the table. Carlo Beenakker pointed out the sequence in a comment, and Antoine Labelle reported fluctuations in a finite computation.",
+    "revision": "396c1e3bfcb437a962381f6408eb0ff1c5828728",
+    "sha256": "d8cd4139971f04c452aa713a719bae610294165dd6292111c83e913a38ed0d90"
+  },
+  "source_digest": "d8cd4139971f04c452aa713a719bae610294165dd6292111c83e913a38ed0d90",
+  "sources": {
+    "README.md": {
+      "sha256": "d8cd4139971f04c452aa713a719bae610294165dd6292111c83e913a38ed0d90"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Init\n\ndef trinomialCoeff : Nat → Nat → Nat\n  | 0, n => if n = 0 then 1 else 0\n  | k + 1, n =>\n      trinomialCoeff k n +\n        (if k + 1 ≤ n then trinomialCoeff k (n - (k + 1)) else 0) +\n        (if k + 2 ≤ n then trinomialCoeff k (n - (k + 2)) else 0)\n\ndef amdeberhanU (n : Nat) : Nat := trinomialCoeff n n\n\ndef oddPrefixCount (N : Nat) : Nat :=\n  ((List.range (N + 1)).filter (fun n => amdeberhanU n % 2 == 1)).length\n\ndef wishpool_target_prop : Prop :=\n  ∃ N₀ : Nat, 0 < N₀ ∧ ∀ N : Nat, N₀ ≤ N → N ≤ 2 * oddPrefixCount N\n",
+    "state": "preparing",
+    "target_digest": "5129f27f16810c5b147663dbc55f09443c30d3ff0427db7248dd2e895ffc5b0f"
+  },
+  "target_id": "proposition"
+}
