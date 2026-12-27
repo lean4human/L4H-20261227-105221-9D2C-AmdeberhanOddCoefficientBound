@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero all factors contribute their constant term one and the empty product has constant term one.",
+      "clause": "product",
+      "conclusion": "The diagonal entry of the finite-product recurrence is the exact coefficient of the infinite product.",
+      "definitions": "The formal infinite product is the coefficientwise limit of finite products of the displayed factors.",
+      "dependencies": "The checked formal power series product uses the product topology on discrete natural coefficients.",
+      "hypotheses": "The higher factors each have constant term one and no nonconstant contribution below their index.",
+      "nonvacuity": "A fixed degree becomes stable when all factors up to that degree have been multiplied.",
+      "quantifiers": "Every coefficient degree is an arbitrary natural number and uses all positive-indexed factors that can affect that degree.",
+      "scope_and_credit": "This is the infinite product defined in the second paragraph of Amdeberhan's first posted revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first factor the nonzero values at degrees zero, one and two are all equal to one.",
+      "clause": "factor",
+      "conclusion": "Multiplying by the next factor adds exactly the three displayed coefficient contributions in the submitted recurrence.",
+      "definitions": "The three terms are the current coefficient and the coefficients shifted by the two exponents of the next trinomial.",
+      "dependencies": "Distributivity and the coefficient law for multiplication by a monomial check this update uniformly.",
+      "hypotheses": "The guards for both shifted degrees prevent truncating negative indices into spurious contributions at zero.",
+      "nonvacuity": "The factor indexed one contributes to the linear coefficient, which therefore differs from the empty product.",
+      "quantifiers": "At every positive factor index the recurrence adds three contributions at each natural degree.",
+      "scope_and_credit": "The factor is the trinomial explicitly printed in the second paragraph rather than the preceding partition factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input selects the empty finite product and has coefficient one.",
+      "clause": "coefficient",
+      "conclusion": "The diagonal value equals the source coefficient at every natural degree, as checked by coefficientwise stabilization.",
+      "definitions": "The coefficient function is defined by evaluating the verified finite-product recurrence on its diagonal.",
+      "dependencies": "The finite recurrence and stabilization theorem identify all finite truncations at and beyond the input degree.",
+      "hypotheses": "Factors of higher index cannot affect the designated coefficient because their positive powers exceed its degree.",
+      "nonvacuity": "At the first three degrees the values are one, one and two, in agreement with the published table.",
+      "quantifiers": "A single natural input chooses both the requested degree and the sufficient number of positive factors.",
+      "scope_and_credit": "The coefficient sequence is recorded by Paul D. Hanna in the OEIS entry and defined by the question's author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the constant term and the value at the cutoff occur in the candidate list.",
+      "clause": "range",
+      "conclusion": "The filter evaluates the parity predicate on precisely the same indices used by the original numerator.",
+      "definitions": "The range contains each natural below the successor of the cutoff exactly once.",
+      "dependencies": "List range and the usual comparison between natural and nonnegative integer indices implement this correspondence.",
+      "hypotheses": "Every integer satisfying the source's nonnegative lower bound equals the image of a natural in the stated range.",
+      "nonvacuity": "At cutoff one there are exactly two indices and both coefficients are odd.",
+      "quantifiers": "At each natural cutoff the finite filter ranges from zero through the cutoff inclusive.",
+      "scope_and_credit": "The endpoints follow the numerator in the second paragraph of the fixed first revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term is odd, while the coefficient at degree two is even.",
+      "clause": "odd",
+      "conclusion": "The prefix count retains exactly those coefficients with remainder one and counts each retained degree.",
+      "definitions": "A coefficient is odd exactly when the remainder on division by two equals one.",
+      "dependencies": "The natural remainder operation and the verified coefficient recurrence supply the two relevant inputs.",
+      "hypotheses": "The coefficients are natural numbers, so the remainder test is defined at every listed degree.",
+      "nonvacuity": "These opposite parity examples demonstrate that the filter is neither empty nor automatically full.",
+      "quantifiers": "The parity test applies separately to the natural coefficient at every index of the prefix.",
+      "scope_and_credit": "The predicate is the oddness requirement applied to coefficients of the second product in the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, and the exact replay finds equality at cutoff sixteen and strict failure at seventeen.",
+      "clause": "bound",
+      "conclusion": "The rational inequality is equivalent to the natural cutoff being at most twice the qualifying count.",
+      "definitions": "The source ratio uses the cutoff as denominator although the numerator covers one more possible index.",
+      "dependencies": "Lean checked the cross-multiplication equivalence over rationals and the finite filter at small cutoffs.",
+      "hypotheses": "A positive cutoff and the positive integer two allow multiplication of the inequality by both denominators.",
+      "nonvacuity": "At cutoff one the qualifying count is two, while cutoff seventeen has only eight.",
+      "quantifiers": "The comparison concerns each cutoff in the eventual range, with its same corresponding prefix count.",
+      "scope_and_credit": "The half bound and the same denominator are from the final question and its preceding definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff equal to the threshold is included and a threshold of zero is disallowed.",
+      "clause": "eventual",
+      "conclusion": "The conclusion gives a uniform eventual lower bound for all subsequent cutoffs without a finite upper limit.",
+      "definitions": "The threshold is the witness for an eventual bound over the natural order.",
+      "dependencies": "The exact recurrence and denominator equivalence bind the universal mathematical claim to the source ratio.",
+      "hypotheses": "Every quantified cutoff at or above a positive threshold is positive, so its ratio is defined.",
+      "nonvacuity": "Failure at seventeen rules out small thresholds while leaving every sufficiently large threshold undecided.",
+      "quantifiers": "There exists one positive natural threshold, and the inequality must hold at every cutoff at or above it.",
+      "scope_and_credit": "Amdeberhan's final question asks what happens for large cutoff values, giving the eventual scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1e3c3840dba591b9174c2932638f7d9df8153122b3817af037bc80845878755",
+  "repository": "lean4human/L4H-20261227-105221-9D2C-AmdeberhanOddCoefficientBound",
+  "reviewer_operation": "site-review-EnPMd-jq919oDNIJo4TW8HO6beOFsCxt44IW5VPPEls",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the full infinite product, its factors and coefficients, the inclusive prefix and parity predicate, the positive original denominator and half bound, and the existential threshold followed by an unbounded universal cutoff. The standalone commentary and formulas preserve the examples and attribution of the verified edition.",
+  "source_digest": "d8cd4139971f04c452aa713a719bae610294165dd6292111c83e913a38ed0d90",
+  "target_id": "proposition"
+}
