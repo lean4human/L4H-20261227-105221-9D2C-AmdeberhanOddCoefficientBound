@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5129f27f16810c5b147663dbc55f09443c30d3ff0427db7248dd2e895ffc5b0f",
-      "source": {
-        "revision": "396c1e3bfcb437a962381f6408eb0ff1c5828728",
-        "path": "README.md",
-        "sha256": "d8cd4139971f04c452aa713a719bae610294165dd6292111c83e913a38ed0d90",
-        "authors": [
-          "T. Amdeberhan"
-        ],
-        "locator": "MathOverflow question 390446, first revision, second paragraph and final question, eventual lower bound for the normalized count.",
-        "prior_credit": "T. Amdeberhan asked this question. Paul D. Hanna recorded the coefficients in OEIS A160571. Robert Israel supplied the table. Carlo Beenakker pointed out the sequence in a comment, and Antoine Labelle reported fluctuations in a finite computation."
-      },
       "reading": {
         "en": {
           "statement": "Define $U(n)$ for $n\\ge0$ by the identity of formal power series\n$$\\sum_{n\\ge0}U(n)x^n=\\prod_{k\\ge1}(1+x^k+x^{k+1}).$$\n\nFor each positive integer $N$, put\n$$\\eta(N)=\\frac{\\#\\{n\\in\\mathbb Z:0\\le n\\le N,\\ U(n)\\equiv1\\pmod2\\}}{N}.$$\n\nIs there a positive integer $N_0$ such that $\\eta(N)\\ge\\tfrac12$ for every integer $N\\ge N_0$?",
@@ -35,7 +23,43 @@
           "title": "三项式无穷乘积展开式中奇系数个数的最终下界",
           "value": "从常数项算起，截至一万次项共有 4968 个奇系数，截至十万次项共有 50002 个。次数足够大以后，奇系数的累计个数能否始终不少于截止次数的一半？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty product has constant coefficient one. Both endpoints of the prefix are counted. Equality at half the cutoff is allowed. No finite upper cutoff is imposed.",
+        "correspondence": {
+          "conclusion": "Some positive threshold works for every cutoff at or above it. Twice the count of odd coefficients must be at least the cutoff.",
+          "correspondence": "At step k plus one, add the old coefficient and its two shifts by k plus one and k plus two. Each guard makes a negative degree contribute zero. Factors beyond degree n have constant term one and all other terms above n. The diagonal of the recurrence therefore gives the required coefficient. Filtering the list of indices zero through N by oddness gives the numerator. The cutoff is positive, so clearing the denominator gives exactly the doubled count inequality.",
+          "definitions": "Natural numbers index the factors and degrees. A cutoff is a positive integer. Prefix counts are natural numbers.",
+          "hypotheses": "Each coefficient is that of the indicated formal product. The count starts at degree zero and ends at the cutoff.",
+          "reviewer": "site-review-EnPMd-jq919oDNIJo4TW8HO6beOFsCxt44IW5VPPEls",
+          "scope": "The empty product has constant coefficient one. Both endpoints of the prefix are counted. Equality at half the cutoff is allowed. No finite upper cutoff is imposed.",
+          "source_statement": "Define $U(n)$ for $n\\ge0$ by the identity of formal power series\n$$\\sum_{n\\ge0}U(n)x^n=\\prod_{k\\ge1}(1+x^k+x^{k+1}).$$\n\nFor each positive integer $N$, put\n$$\\eta(N)=\\frac{\\#\\{n\\in\\mathbb Z:0\\le n\\le N,\\ U(n)\\equiv1\\pmod2\\}}{N}.$$\n\nIs there a positive integer $N_0$ such that $\\eta(N)\\ge\\tfrac12$ for every integer $N\\ge N_0$?"
+        },
+        "dependencies": "Natural number arithmetic, recursion on the number of factors and filtering a finite list.",
+        "domains": "Natural numbers index the factors and degrees. A cutoff is a positive integer. Prefix counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "e280465db3a425d31914a924e25b0ac4bbeb739e64982294452e92ae6c8e06ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1e3c3840dba591b9174c2932638f7d9df8153122b3817af037bc80845878755"
+        },
+        "nonvacuity": "Every coefficient is defined by finite recursion. At cutoff one both the constant and linear coefficients are one. At cutoff seventeen eight coefficients are odd, so small cutoffs do not settle the eventual question.",
+        "preparer": "site-publication-396c1e3bfcb437a962381f6408eb0ff1c5828728",
+        "reviewer": "site-review-EnPMd-jq919oDNIJo4TW8HO6beOFsCxt44IW5VPPEls",
+        "source_sha256": "d8cd4139971f04c452aa713a719bae610294165dd6292111c83e913a38ed0d90",
+        "target_digest": "5129f27f16810c5b147663dbc55f09443c30d3ff0427db7248dd2e895ffc5b0f"
+      },
+      "source": {
+        "authors": [
+          "T. Amdeberhan"
+        ],
+        "locator": "MathOverflow question 390446, first revision, second paragraph and final question, eventual lower bound for the normalized count.",
+        "path": "README.md",
+        "prior_credit": "T. Amdeberhan asked this question. Paul D. Hanna recorded the coefficients in OEIS A160571. Robert Israel supplied the table. Carlo Beenakker pointed out the sequence in a comment, and Antoine Labelle reported fluctuations in a finite computation.",
+        "revision": "396c1e3bfcb437a962381f6408eb0ff1c5828728",
+        "sha256": "d8cd4139971f04c452aa713a719bae610294165dd6292111c83e913a38ed0d90"
+      },
+      "state": "ready",
+      "target_digest": "5129f27f16810c5b147663dbc55f09443c30d3ff0427db7248dd2e895ffc5b0f"
     }
   }
 }
